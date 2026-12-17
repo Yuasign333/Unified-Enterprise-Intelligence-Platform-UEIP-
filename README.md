@@ -1,94 +1,110 @@
-Unified Enterprise Intelligence Platform (UEIP)
+# Unified Enterprise Intelligence Platform (UEIP)
 
-Proposal to the Board of Directors of Corvane Global Holdings Prepared by Yujic Insight Group · 16 December 2026
+**Proposal to the Board of Directors of Corvane Global Holdings**
+Prepared by **Yujic Insight Group** · 16 December 2026
 
-One group view. Nine independent companies.
+> One group view. Nine independent companies.
 
 <img width="1917" height="1030" alt="image" src="https://github.com/user-attachments/assets/f4148236-b023-468f-8bfb-f77639968f37" />
 
 <img width="1917" height="1038" alt="image" src="https://github.com/user-attachments/assets/0fbfe144-8968-439c-890c-bd8f2c71eac1" />
 
+
+
 Live Output Link via Base44: https://corvane-ueip-dashboards-8892373f.base44.app 
 
 
-
-Overview
+## Overview
 
 Corvane Global Holdings owns nine independently managed subsidiaries across 14 countries, yet the Board only receives a quarterly financial package. This project answers the Board's question:
 
-"How can Corvane deliver timely group-wide decision support while preserving each subsidiary's autonomy?"
+> *"How can Corvane deliver timely group-wide decision support while preserving each subsidiary's autonomy?"*
 
-UEIP is our advisory proposal: a governed data foundation plus one Manager Agent that shares only approved information between companies. Raw data never leaves a company, existing agents stay unchanged, and people make every decision.
+UEIP is our advisory proposal: a **governed data foundation** plus one **Manager Agent** that shares only approved information between companies. Raw data never leaves a company, existing agents stay unchanged, and people make every decision.
 
-This repository contains the Board deck and the full proposal. It is a strategy and architecture deliverable: diagrams, standards and a roadmap. There is no code and no software build.
+This repository contains the Board deck and the full proposal. It is a **strategy and architecture** deliverable: diagrams, standards and a roadmap. There is **no code and no software build**.
 
-The problem
+## The problem
 
 Six bottlenecks stop the Board from acting in time:
 
-Bottleneck	Example
-Thin group visibility	Only a quarterly package reaches the Board
-Slow reporting	Cycles of 8 to 14 days
-No shared KPI definitions	Measures differ between countries and agents
-Unlinked systems	Halvorn reconciles ERP and MES figures by hand
-Manual, offline records	Mwangaza moves delivery weights by book, SMS and spreadsheet
-Agents do not coordinate	Conclusions are not shared or reconciled
-The solution
-1. Federated data foundation
+| Bottleneck | Example |
+|---|---|
+| Thin group visibility | Only a quarterly package reaches the Board |
+| Slow reporting | Cycles of 8 to 14 days |
+| No shared KPI definitions | Measures differ between countries and agents |
+| Unlinked systems | Halvorn reconciles ERP and MES figures by hand |
+| Manual, offline records | Mwangaza moves delivery weights by book, SMS and spreadsheet |
+| Agents do not coordinate | Conclusions are not shared or reconciled |
 
-Raw data stays in each company's local zone. A shared semantic layer gives every number one meaning, and only approved results travel to the group. We compared centralized, decentralized and federated designs and recommend federated. The accepted trade-off is slower access while local owners validate and authorize releases.
+## The solution
 
-2. Two sets of criteria before anything leaves a company
-ACC, ETL Automatic Check Criteria (C1 to C4): Complete, Valid, Consistent, Masked.
-Sharing criteria (D1 to D7): Allowed, Safe form, Same meaning, Quality, Fresh, Approved, Right audience. All seven must pass. If a check fails, the information stays inside the company.
-3. Four Board KPIs, each calculated the same way
+### 1. Federated data foundation
+Raw data stays in each company's local zone. A shared semantic layer gives every number one meaning, and only approved results travel to the group. We compared centralized, decentralized and federated designs and recommend **federated**. The accepted trade-off is slower access while local owners validate and authorize releases.
 
+### 2. Two sets of criteria before anything leaves a company
+- **ACC, ETL Automatic Check Criteria (C1 to C4):** Complete, Valid, Consistent, Masked.
+- **Sharing criteria (D1 to D7):** Allowed, Safe form, Same meaning, Quality, Fresh, Approved, Right audience. All seven must pass. If a check fails, the information stays inside the company.
+
+### 3. Four Board KPIs, each calculated the same way
 On-Time In-Full (OTIF), Scrap Rate, Churn Rate and Gross Margin, each traced to two underlying measures and applied only where figures are comparable.
 
-4. One Manager Agent
+### 4. One Manager Agent
+It checks the sharing rules, finds who needs each signal, chooses a reasoning method, verifies the result and routes an alert with a reason. It **recommends, never orders**. It never touches raw records and does not train itself. Reasoning methods are chosen using the **RMC (Agent Reasoning Method Criteria)**:
 
-It checks the sharing rules, finds who needs each signal, chooses a reasoning method, verifies the result and routes an alert with a reason. It recommends, never orders. It never touches raw records and does not train itself. Reasoning methods are chosen using the RMC (Agent Reasoning Method Criteria):
-
-ID	Method
-R1	Data analytics
-R2	Rules, search and planning
-R3	Reasoning under uncertainty
-R4	Competitive reasoning
+| ID | Method |
+|---|---|
+| R1 | Data analytics |
+| R2 | Rules, search and planning |
+| R3 | Reasoning under uncertainty |
+| R4 | Competitive reasoning |
 
 Six of the group's 15 agents send approved signals. Companies never connect to each other directly. Everything goes through the platform.
 
-5. Four ways to join
-Tier	Starting point	Companies
-1	No AI	Kazehana, Mwangaza
-2	One rule-based agent	Halvorn, Calderon
-3	Two AI agents	Transvale, Havstrand
-4	Three AI agents	Aldervane, Northgate, Nivaara
-Roadmap
+### 5. Four ways to join
+| Tier | Starting point | Companies |
+|---|---|---|
+| 1 | No AI | Kazehana, Mwangaza |
+| 2 | One rule-based agent | Halvorn, Calderon |
+| 3 | Two AI agents | Transvale, Havstrand |
+| 4 | Three AI agents | Aldervane, Northgate, Nivaara |
+
+## Roadmap
 
 Durations are indicative planning ranges, not commitments.
 
-Phase	When	Focus
-1	First 30 days	Governance: Data Governance Office, data owners, KPI definitions
-2	Months 1 to 3	Quick wins: simple inputs and the first Board dashboard
-3	Months 3 to 9	Integrations: extracts and summary feeds from Tier 2 and 3
-4	Months 9 to 18	Shared intelligence: cross-company dashboards and agent signals
+| Phase | When | Focus |
+|---|---|---|
+| 1 | First 30 days | Governance: Data Governance Office, data owners, KPI definitions |
+| 2 | Months 1 to 3 | Quick wins: simple inputs and the first Board dashboard |
+| 3 | Months 3 to 9 | Integrations: extracts and summary feeds from Tier 2 and 3 |
+| 4 | Months 9 to 18 | Shared intelligence: cross-company dashboards and agent signals |
 
-Our ask: approve Phase 1. Fund the Data Governance Office, name data owners and approve the KPI definitions.
+**Our ask:** approve Phase 1. Fund the Data Governance Office, name data owners and approve the KPI definitions.
 
-Repository contents
+## Repository contents
+
+```
 .
 ├── README.md
 └── docs/
     ├── Corvane_UEIP_Board_Deck.pdf   # Board presentation (main slides and appendix)
     └── Corvane_UEIP_Proposal.pdf     # Full proposal (merged DSBA and Fundamentals of AI)
-Team (Yujic Insight Group)
-Yuan Miguel V. Mendoza
-Sharif Justin B. Fabiculanan
-Chris Boen I. Magbuhos
-Ivan Junix V. Gaspar
-Notes
-This is an academic case study. Corvane Global Holdings, its subsidiaries and all figures shown on dashboards are illustrative.
-Yujic advises on strategy. The Board makes the final decision.
+```
+
+## Team (Yujic Insight Group)
+
+- Yuan Miguel V. Mendoza
+- Sharif Justin B. Fabiculanan
+- Chris Boen I. Magbuhos
+- Ivan Junix V. Gaspar
+
+## Notes
+
+- This is an academic case study. Corvane Global Holdings, its subsidiaries and all figures shown on dashboards are illustrative.
+- Yujic advises on strategy. The Board makes the final decision.
+
+
 
 Overview Architecture: 
 
